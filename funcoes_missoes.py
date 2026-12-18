@@ -1,97 +1,132 @@
 # funcoes_missoes.py
+# FIRST LEGO League Challenge - temporada BIOGLOW (2026-2027)
+# Fonte: Robot Game Rulebook + Scoresheet oficial. Confira sempre os "Challenge Updates",
+# eles podem mudar regras e pontos durante a temporada.
+#
+# Formato:
+#   "tipo": "bool"    -> caixa de marcar (concluiu) + "Errou (zera)"
+#   "requer": "COD"   -> (opcional) bônus que só vale se o item COD estiver marcado;
+#                        a interface marca o item-base sozinha e desmarca o bônus se o base sair
+#   "tipo": "special" -> grupo de opções onde só UMA pode ser escolhida (radio)
+#                        (a interface detecta isso sozinha pelo "tipo" do primeiro item)
 
 MISSOES = {
-    "M00 - Inspeção de Equipamentos": [
-        {"codigo": "M00-A", "nome": "Tudo na área de lançamento (12 pol)", "pontos": 20, "tipo": "bool"}
+    "M00 - Inspeção de Equipamento": [
+        {"codigo": "M00-A", "nome": "Tudo cabe em UMA área de lançamento (máx. 305 mm)", "pontos": 20, "tipo": "bool"},
     ],
 
-    "M01 - Escavação superficial": [
-        {"codigo": "M01-A", "nome": "Depósito 1 removido e tocando o tapete", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M01-B", "nome": "Depósito 2 removido e tocando o tapete", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M01-C", "nome": "Pincel NÃO tocando no sítio", "pontos": 10, "tipo": "bool"}
+    "M01 - Drone Survey (Levantamento com drone)": [
+        {"codigo": "M01-A", "nome": "Drone não toca mais o tapete", "pontos": 20, "tipo": "bool"},
+        {"codigo": "M01-B", "nome": "Bônus: mapa LiDAR virado e marcador na área de levantamento", "pontos": 10, "tipo": "bool", "requer": "M01-A"},
     ],
 
-    "M02 - Revelação do mapa": [
-        {"codigo": "M02-A", "nome": "Seção 1 removida", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M02-B", "nome": "Seção 2 removida", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M02-C", "nome": "Seção 3 removida", "pontos": 10, "tipo": "bool"}
+    "M02 - Exploding Seeds (Sementes explosivas)": [
+        {"codigo": "M02-A", "nome": "Semente 1 fora da haste", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M02-B", "nome": "Semente 2 fora da haste", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M02-C", "nome": "Semente 3 fora da haste", "pontos": 10, "tipo": "bool"},
     ],
 
-    "M03 - Exploradora de minas": [
-        {"codigo": "M03-A", "nome": "Vagonete da sua equipe na arena adversária", "pontos": 30, "tipo": "bool"},
-        {"codigo": "M03-B", "nome": "Bônus: vagonete adversário na sua arena", "pontos": 10, "tipo": "bool"}
+    "M03 - Flip the Rock (Vire a pedra)": [
+        {"codigo": "M03-A", "nome": "Bandeira de pesquisa abaixada", "pontos": 20, "tipo": "bool"},
+        {"codigo": "M03-B", "nome": "Bônus: pedra de volta na posição inicial", "pontos": 10, "tipo": "bool", "requer": "M03-A"},
     ],
 
-    "M04 - Extração segura": [
-        {"codigo": "M04-A", "nome": "Artefato NÃO tocando na mina", "pontos": 30, "tipo": "bool"},
-        {"codigo": "M04-B", "nome": "Ambas estruturas de sustentação de pé", "pontos": 10, "tipo": "bool"}
+    "M04 - Lucky Leaves (Folhas da sorte)": [
+        # Atenção: se o katydid terminar FORA do habitat (mesmo em parte), a missão zera.
+        # Nesse caso marque "Errou (zera)" nos dois itens.
+        {"codigo": "M04-A", "nome": "1 folha removida (não toca o ninho)", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M04-B", "nome": "Bônus: 2ª folha removida e katydid na posição original", "pontos": 20, "tipo": "bool", "requer": "M04-A"},
     ],
 
-    "M05 - Quem viveu aqui?": [
-        {"codigo": "M05-A", "nome": "Chão completamente virado para cima", "pontos": 30, "tipo": "bool"}
+    "M05 - Reaching Roots (Raízes)": [
+        {"codigo": "M05-A", "nome": "Raiz parcialmente estendida", "pontos": 10, "tipo": "special"},
+        {"codigo": "M05-B", "nome": "Raiz completamente estendida", "pontos": 20, "tipo": "special"},
     ],
 
-    "M06 - Forja": [
-        {"codigo": "M08-A", "nome": "Minério fora da forja 1", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M08-B", "nome": "Minério fora da forja 2", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M08-C", "nome": "Minério fora da forja 3", "pontos": 10, "tipo": "bool"}
+    "M06 - Leafcutter Frenzy (Formigas cortadeiras)": [
+        # A formiga precisa estar tocando o ninho para os fragmentos valerem.
+        {"codigo": "M06-A", "nome": "Fragmento de folha 1 dentro do ninho", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M06-B", "nome": "Fragmento de folha 2 dentro do ninho", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M06-C", "nome": "Fragmento de folha 3 dentro do ninho", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M06-D", "nome": "Fragmento de folha 4 dentro do ninho", "pontos": 10, "tipo": "bool"},
     ],
 
-    "M07 - Levantamento de peso": [
-        {"codigo": "M06-A", "nome": "Pedra de moinho não toca mais a base", "pontos": 30, "tipo": "bool"}
+    "M07 - Humongous Fungus (Fungo gigante)": [
+        {"codigo": "M07-A", "nome": "Micélio completamente estendido", "pontos": 20, "tipo": "bool"},
+        {"codigo": "M07-B", "nome": "Bônus: conexão 1 com a raiz do adversário", "pontos": 10, "tipo": "bool", "requer": "M07-A"},
+        {"codigo": "M07-C", "nome": "Bônus: conexão 2 com a raiz do adversário", "pontos": 10, "tipo": "bool", "requer": "M07-A"},
     ],
 
-    "M08 - Silo": [
-        {"codigo": "M07-A", "nome": "Peça preservada fora do silo 1", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M07-B", "nome": "Peça preservada fora do silo 2", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M07-C", "nome": "Peça preservada fora do silo 3", "pontos": 10, "tipo": "bool"}
+    "M08 - Tangled (Emaranhado)": [
+        {"codigo": "M08-A", "nome": "Trepadeira tocando o tapete", "pontos": 30, "tipo": "bool"},
     ],
 
-    "M09 - O que está à venda?": [
-        {"codigo": "M10-A", "nome": "Telhado completamente levantado", "pontos": 20, "tipo": "bool"},
-        {"codigo": "M10-B", "nome": "Mercadorias levantadas", "pontos": 10, "tipo": "bool"}
+    "M09 - Research Platform (Plataforma de pesquisa)": [
+        {"codigo": "M09-A", "nome": "Plataforma de pesquisa levantada", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M09-B", "nome": "Câmera-armadilha instalada", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M09-C", "nome": "Semente não toca mais a árvore", "pontos": 10, "tipo": "bool"},
     ],
 
-    "M10 - Desequilíbrio da balança": [
-        {"codigo": "M11-A", "nome": "Balança tocando o tapete", "pontos": 20, "tipo": "bool"},
-        {"codigo": "M11-B", "nome": "Prato da balança completamente removido", "pontos": 10, "tipo": "bool"}
+    "M10 - Fragile Microhabitats (Microhabitats frágeis)": [
+        {"codigo": "M10-A", "nome": "Habitat da aranha na posição original", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M10-B", "nome": "Habitat do caracol na posição original", "pontos": 10, "tipo": "bool"},
     ],
 
-    "M11 - Pesca de artefatos": [
-        {"codigo": "M12-A", "nome": "Artefatos suspensos", "pontos": 20, "tipo": "bool"},
-        {"codigo": "M12-B", "nome": "Bônus: bandeira abaixada", "pontos": 10, "tipo": "bool"}
+    "M11 - Window to the Past (Janela para o passado)": [
+        {"codigo": "M11-A", "nome": "Tampa da raiz abaixada, tocando o tapete", "pontos": 20, "tipo": "bool"},
     ],
 
-    "M12 - Operação de resgate": [
-        {"codigo": "M09-A", "nome": "Areia completamente removida", "pontos": 20, "tipo": "bool"},
-        {"codigo": "M09-B", "nome": "Navio completamente levantado", "pontos": 10, "tipo": "bool"}
+    "M12 - Forest Elder (Ancião da floresta)": [
+        {"codigo": "M12-A", "nome": "Bengala completamente levantada, tocando a árvore", "pontos": 20, "tipo": "bool"},
+        {"codigo": "M12-B", "nome": "Amarra de apoio em volta do poste", "pontos": 10, "tipo": "bool"},
     ],
 
-   "M13 - Reconstrução da estátua": [
-        {"codigo": "M14-A", "nome": "Estátua completamente levantada", "pontos": 30, "tipo": "bool"}
+    "M13 - Keystone Species (Espécie-chave)": [
+        {"codigo": "M13-A", "nome": "Sua espécie-chave na plataforma e árvores jovens levantadas", "pontos": 30, "tipo": "bool"},
     ],
 
-    "M14 - Fórum": [
-        {"codigo": "M13-A", "nome": "Artefato dentro do fórum 1", "pontos": 5, "tipo": "bool"},
-        {"codigo": "M13-B", "nome": "Artefato dentro do fórum 2", "pontos": 5, "tipo": "bool"},
-        {"codigo": "M13-C", "nome": "Artefato dentro do fórum 3", "pontos": 5, "tipo": "bool"},
-        {"codigo": "M13-D", "nome": "Artefato dentro do fórum 4", "pontos": 5, "tipo": "bool"},
-        {"codigo": "M13-E", "nome": "Artefato dentro do fórum 5", "pontos": 5, "tipo": "bool"},
-        {"codigo": "M13-F", "nome": "Artefato dentro do fórum 6", "pontos": 5, "tipo": "bool"},
-        {"codigo": "M13-G", "nome": "Artefato dentro do fórum 7", "pontos": 5, "tipo": "bool"}
+    "M14 - Seeds of Renewal (Sementes da renovação)": [
+        {"codigo": "M14-A", "nome": "Semente 1 na estação de replantio", "pontos": 5, "tipo": "bool"},
+        {"codigo": "M14-B", "nome": "Bônus: semente 1 também tocando o tapete", "pontos": 5, "tipo": "bool", "requer": "M14-A"},
+        {"codigo": "M14-C", "nome": "Semente 2 na estação de replantio", "pontos": 5, "tipo": "bool"},
+        {"codigo": "M14-D", "nome": "Bônus: semente 2 também tocando o tapete", "pontos": 5, "tipo": "bool", "requer": "M14-C"},
+        {"codigo": "M14-E", "nome": "Semente 3 na estação de replantio", "pontos": 5, "tipo": "bool"},
+        {"codigo": "M14-F", "nome": "Bônus: semente 3 também tocando o tapete", "pontos": 5, "tipo": "bool", "requer": "M14-E"},
+        {"codigo": "M14-G", "nome": "Semente 4 na estação de replantio", "pontos": 5, "tipo": "bool"},
+        {"codigo": "M14-H", "nome": "Bônus: semente 4 também tocando o tapete", "pontos": 5, "tipo": "bool", "requer": "M14-G"},
     ],
 
-    "M15 - Marcação do sítio arqueológico": [
-        {"codigo": "M15-A", "nome": "Bandeira em posição válida 1", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M15-B", "nome": "Bandeira em posição válida 2", "pontos": 10, "tipo": "bool"},
-        {"codigo": "M15-C", "nome": "Bandeira em posição válida 3", "pontos": 10, "tipo": "bool"}
+    "M15 - Biocentric Architecture (Arquitetura biocêntrica)": [
+        {"codigo": "M15-A", "nome": "Copa de nidificação levantada", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M15-B", "nome": "Claraboia do jardim completamente encaixada", "pontos": 10, "tipo": "bool"},
+        {"codigo": "M15-C", "nome": "Escotilha do composto totalmente aberta, tocando o tapete", "pontos": 10, "tipo": "bool"},
+        # Só 1 bônus é possível: mina = copa, cidade = claraboia, fazenda = escotilha
+        {"codigo": "M15-D", "nome": "Bônus ambiental (maior necessidade ecológica do dock)", "pontos": 10, "tipo": "bool"},
     ],
 
-    "Missão Especial - Discos de Precisão": [
-        {"codigo": "MESP-1", "nome": "1 disco restante", "pontos": 10, "tipo": "special"},
-        {"codigo": "MESP-2", "nome": "2 discos restantes", "pontos": 15, "tipo": "special"},
-        {"codigo": "MESP-3", "nome": "3 discos restantes", "pontos": 25, "tipo": "special"},
-        {"codigo": "MESP-4", "nome": "4 discos restantes", "pontos": 35, "tipo": "special"},
-        {"codigo": "MESP-5", "nome": "5 ou 6 discos restantes", "pontos": 50, "tipo": "special"}
-    ]
+    "Fichas de Precisão": [
+        {"codigo": "FP-1", "nome": "1 ficha restante", "pontos": 10, "tipo": "special"},
+        {"codigo": "FP-2", "nome": "2 fichas restantes", "pontos": 15, "tipo": "special"},
+        {"codigo": "FP-3", "nome": "3 fichas restantes", "pontos": 25, "tipo": "special"},
+        {"codigo": "FP-4", "nome": "4 fichas restantes", "pontos": 35, "tipo": "special"},
+        {"codigo": "FP-5", "nome": "5 ou 6 fichas restantes", "pontos": 50, "tipo": "special"},
+    ],
 }
+
+
+def eh_radio(nome_missao):
+    """True se a missão é de escolha única (itens com tipo 'special')."""
+    itens = MISSOES.get(nome_missao, [])
+    return bool(itens) and itens[0].get("tipo") == "special"
+
+
+def pontos_max_missao(nome_missao):
+    """Máximo de pontos da missão (radio = maior opção; demais = soma dos itens)."""
+    itens = MISSOES[nome_missao]
+    if eh_radio(nome_missao):
+        return max(int(i["pontos"]) for i in itens)
+    return sum(int(i["pontos"]) for i in itens)
+
+
+# Pontuação máxima do robot game (sem Gracious Professionalism)
+PONTOS_MAXIMOS = sum(pontos_max_missao(m) for m in MISSOES)

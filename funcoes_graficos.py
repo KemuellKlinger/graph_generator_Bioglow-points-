@@ -1,16 +1,12 @@
 # funcoes_graficos.py
 import os
-from datetime import datetime
+import matplotlib
+matplotlib.use("Agg")  # só salva imagens: não abre janela e pode rodar fora da thread principal
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ASSETS_DIR = os.path.join("assets", "graficos")
-os.makedirs(ASSETS_DIR, exist_ok=True)
-
-# pasta do dia (ex: 2025-11-17)
-DATA_ATUAL = datetime.now().strftime("%d-%m-%Y")
-PASTA_DIA = os.path.join(ASSETS_DIR, DATA_ATUAL)
-os.makedirs(PASTA_DIA, exist_ok=True)
+from caminhos import pasta_saida, timestamp
+from funcoes_missoes import PONTOS_MAXIMOS
 
 
 def gerar_graficos(app):
@@ -20,6 +16,7 @@ def gerar_graficos(app):
 
     df = pd.DataFrame(dados)
     out_files = []
+    PASTA_DIA = pasta_saida()
 
     # ===============================================================
     # 1) Pontos por start
@@ -39,12 +36,12 @@ def gerar_graficos(app):
     plt.legend()
     plt.grid(True, linestyle='--', alpha=0.5)
 
-    max_pts = 545
+    max_pts = PONTOS_MAXIMOS + 10
     plt.ylim(0, max_pts)
     plt.yticks(range(0, max_pts + 10, 25))
 
     plt.tight_layout()
-    fname = os.path.join(PASTA_DIA, f"pontos_por_start_{_ts()}.png")
+    fname = os.path.join(PASTA_DIA, f"pontos_por_start_{timestamp()}.png")
     plt.savefig(fname)
     plt.close()
     out_files.append(fname)
@@ -78,7 +75,7 @@ def gerar_graficos(app):
                  f"{width:.1f}%", va='center')
 
     plt.tight_layout()
-    fname = os.path.join(PASTA_DIA, f"taxa_acerto_por_missao_{_ts()}.png")
+    fname = os.path.join(PASTA_DIA, f"taxa_acerto_por_missao_{timestamp()}.png")
     plt.savefig(fname)
     plt.close()
     out_files.append(fname)
@@ -103,7 +100,7 @@ def gerar_graficos(app):
                  f"{int(width)}", va='center')
 
     plt.tight_layout()
-    fname = os.path.join(PASTA_DIA, f"erros_por_missao_{_ts()}.png")
+    fname = os.path.join(PASTA_DIA, f"erros_por_missao_{timestamp()}.png")
     plt.savefig(fname)
     plt.close()
     out_files.append(fname)
@@ -169,13 +166,9 @@ def gerar_graficos(app):
                 f"{int(height)}", ha='center')
 
     plt.tight_layout()
-    fname = os.path.join(PASTA_DIA, f"potencial_vs_real_{_ts()}.png")
+    fname = os.path.join(PASTA_DIA, f"potencial_vs_real_{timestamp()}.png")
     plt.savefig(fname)
     plt.close()
     out_files.append(fname)
 
     return out_files
-
-
-def _ts():
-    return datetime.now().strftime("%d%m%Y_%H%M%S")

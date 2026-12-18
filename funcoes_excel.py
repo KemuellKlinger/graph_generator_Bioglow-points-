@@ -1,7 +1,7 @@
 # funcoes_excel.py
 import os
 import pandas as pd
-from datetime import datetime
+from caminhos import pasta_saida, timestamp
 
 def salvar_excel(app, arquivo=None):
     try:
@@ -20,15 +20,9 @@ def salvar_excel(app, arquivo=None):
             attempts=pd.NamedAgg(column="start", aggfunc="count")
         ).reset_index()
 
-        # --- criar pasta por data ---
+        # --- pasta do dia (ao lado do programa) ---
         if not arquivo:
-            ts = datetime.now().strftime("%d%m%Y_%H%M%S")
-
-            data_atual = datetime.now().strftime("%d-%m-%Y")
-            pasta_dia = os.path.join("assets", "graficos", data_atual)
-            os.makedirs(pasta_dia, exist_ok=True)
-
-            arquivo = os.path.join(pasta_dia, f"treino_export_{ts}.xlsx")
+            arquivo = os.path.join(pasta_saida(), f"treino_export_{timestamp()}.xlsx")
         else:
             os.makedirs(os.path.dirname(arquivo), exist_ok=True)
 
